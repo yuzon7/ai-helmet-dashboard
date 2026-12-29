@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI UAV Safety Command Center</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>">
+<style>
+
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    background-color: transparent;
+
+    color: white;
+
+    font-family:
+        Arial,
+        "Microsoft JhengHei",
+        sans-serif;
+}
+
+
+/* ================================================
+   主畫面
+================================================ */
+
+.main-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2.15fr)
+        minmax(330px, 1fr);
+
+    gap: 18px;
+
+    align-items: start;
+}
+
+
+.panel {
+    background:
+        rgba(20, 25, 35, 0.96);
+
+    border:
+        1px solid #3d4655;
+
+    border-radius: 12px;
+
+    padding: 18px;
+}
+
+
+.panel-title {
+    font-size: 20px;
+
+    font-weight: bold;
+
+    margin-bottom: 14px;
+}
+
+
+/* ================================================
+   VIDEO
+================================================ */
+
+video {
+    width: 100%;
+
+    border-radius: 8px;
+
+    background: black;
+}
+
+
+.time-box {
+    margin-top: 12px;
+
+    font-size: 17px;
+
+    color: #cbd5e1;
+}
+
+
+/* ================================================
+   AI
+================================================ */
+
+.ai-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+
+.ai-card {
+    background: #111827;
+
+    border:
+        1px solid #374151;
+
+    border-radius: 9px;
+
+    padding: 12px 6px;
+
+    text-align: center;
+}
+
+
+.small-label {
+    color: #9ca3af;
+
+    font-size: 12px;
+}
+
+
+.big-value {
+    margin-top: 5px;
+
+    font-size: 23px;
+
+    font-weight: bold;
+}
+
+
+/* ================================================
+   UAV
+================================================ */
+
+.xyz-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 8px;
+}
+
+
+.xyz-card {
+    background: #111827;
+
+    border:
+        1px solid #374151;
+
+    border-radius: 8px;
+
+    padding: 11px 5px;
+
+    text-align: center;
+}
+
+
+.xyz-value {
+    margin-top: 5px;
+
+    font-size: 19px;
+
+    font-weight: bold;
+}
+
+
+.section-label {
+    margin-top: 18px;
+
+    margin-bottom: 8px;
+
+    color: #9ca3af;
+
+    font-size: 13px;
+}
+
+
+/* ================================================
+   BIM ZONE
+================================================ */
+
+.zone-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+
+.zone-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 10px;
+
+    background: #1e293b;
+
+    border:
+        1px solid #475569;
+
+    border-radius: 8px;
+}
+
+
+.zone-id {
+    min-width: 47px;
+
+    padding: 4px 6px;
+
+    border-radius: 6px;
+
+    background: #334155;
+
+    text-align: center;
+
+    font-weight: bold;
+}
+
+
+.zone-name {
+    font-weight: bold;
+}
+
+
+/* ================================================
+   RISK
+================================================ */
+
+.risk-box {
+    padding: 12px;
+
+    border-radius: 8px;
+
+    font-size: 19px;
+
+    font-weight: bold;
+
+    text-align: center;
+}
+
+
+.risk-normal {
+    background:
+        rgba(22, 101, 52, 0.45);
+
+    border:
+        1px solid #22c55e;
+}
+
+
+.risk-warning {
+    background:
+        rgba(146, 64, 14, 0.45);
+
+    border:
+        1px solid #f59e0b;
+}
+
+
+.risk-high {
+    background:
+        rgba(153, 27, 27, 0.50);
+
+    border:
+        1px solid #ef4444;
+}
+
+
+/* ================================================
+   CURRENT EVENT
+================================================ */
+
+.current-event {
+    margin-top: 18px;
+
+    padding: 13px;
+
+    border-radius: 8px;
+
+    background: #111827;
+
+    border:
+        1px solid #374151;
+
+    color: #d1d5db;
+
+    line-height: 1.55;
+}
+
+
+/* ================================================
+   EVENT LOG
+================================================ */
+
+.event-log {
+    margin-top: 18px;
+
+    max-height: 435px;
+
+    overflow-y: auto;
+
+    padding-right: 4px;
+}
+
+
+.event-card {
+    margin-bottom: 10px;
+
+    padding: 12px;
+
+    border-radius: 9px;
+
+    background: #111827;
+
+    border:
+        1px solid #374151;
+}
+
+
+.event-high {
+    border-left:
+        5px solid #ef4444;
+}
+
+
+.event-warning {
+    border-left:
+        5px solid #f59e0b;
+}
+
+
+.event-top {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 7px;
+}
+
+
+.event-time {
+    font-weight: bold;
+
+    font-size: 14px;
+}
+
+
+.badge {
+    padding: 3px 7px;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+}
+
+
+.badge-high {
+    background:
+        rgba(239, 68, 68, 0.22);
+
+    color: #fca5a5;
+}
+
+
+.badge-warning {
+    background:
+        rgba(245, 158, 11, 0.22);
+
+    color: #fcd34d;
+}
+
+
+.event-zone {
+    color: #cbd5e1;
+
+    font-size: 13px;
+
+    margin-bottom: 5px;
+}
+
+
+.event-message {
+    font-size: 14px;
+
+    line-height: 1.45;
+}
+
+
+.empty-log {
+    color: #94a3b8;
+
+    text-align: center;
+
+    padding: 20px 8px;
+}
+
+
+.note {
+    margin-top: 12px;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+
+/* ================================================
+   RESPONSIVE
+================================================ */
+
+@media (
+    max-width: 950px
+) {
+
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+
+/* ================================================
+   Streamlit Wide Dark Shell (1:1 match with dashboard.py)
+================================================ */
+html, body {
+    background-color: #0e1117;
+    color: #fafafa;
+    font-family: "Source Sans Pro", Arial, "Microsoft JhengHei", sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.st-app-container {
+    width: 100%;
+    padding: 3.5rem 5rem 4rem 5rem;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.st-title {
+    font-size: 2.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 0.75rem 0;
+    color: #fafafa;
+}
+
+.st-caption {
+    font-size: 0.875rem;
+    color: rgba(250, 250, 250, 0.6);
+    line-height: 1.6;
+    margin: 0 0 1rem 0;
+}
+
+.st-metrics-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.st-metric-label {
+    font-size: 0.875rem;
+    color: #fafafa;
+    margin-bottom: 0.25rem;
+}
+
+.st-metric-value {
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #fafafa;
+}
+
+.st-divider {
+    border: none;
+    border-top: 1px solid rgba(250, 250, 250, 0.2);
+    margin: 1.75rem 0 2rem 0;
+}
+
+.st-component-frame {
+    width: 100%;
+    color: white;
+    font-family: Arial, "Microsoft JhengHei", sans-serif;
+}
+
+.st-footer-captions {
+    margin-top: 2rem;
+}
+
+@media (max-width: 950px) {
+    .st-app-container {
+        padding: 1.5rem 1rem 2.5rem 1rem;
+    }
+    .st-title {
+        font-size: 1.85rem;
+    }
+    .st-metrics-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+</style>
+</head>
+<body>
+<div class="st-app-container">
+    <h1 class="st-title">🏗️ AI 無人機高樓巡檢與 BIM 整合系統</h1>
+    <div class="st-caption">AI UAV Safety Inspection × BIM Zone ID × UAV Telemetry × PPE Detection × Risk Analysis</div>
+
+    <div class="st-metrics-row">
+        <div>
+            <div class="st-metric-label">UAV 狀態</div>
+            <div class="st-metric-value">巡檢中</div>
+        </div>
+        <div>
+            <div class="st-metric-label">AI 系統</div>
+            <div class="st-metric-value">ONLINE</div>
+        </div>
+        <div>
+            <div class="st-metric-label">BIM 整合</div>
+            <div class="st-metric-value">CONNECTED</div>
+        </div>
+        <div>
+            <div class="st-metric-label">風險監控</div>
+            <div class="st-metric-value">ACTIVE</div>
+        </div>
+    </div>
+
+    <hr class="st-divider">
+
+    <div class="st-component-frame">
+
+
+
+<div class="main-grid">
+
+
+<!-- =================================================
+     左側
+================================================= -->
+
+<div>
+
+
+    <div class="panel">
+
+        <div class="panel-title">
+            🎥 AI UAV 巡檢畫面
+        </div>
+
+
+        <video
+            id="uavVideo"
+            controls
+            preload="metadata"
+        >
+
+            <source
+                src="./uav_AI_web.mp4"
+                type="video/mp4"
+            >
+
+        </video>
+
+
+        <div class="time-box">
+
+            目前巡檢時間：
+
+            <strong id="currentTime">
+                0 秒
+            </strong>
+
+        </div>
+
+
+        <!-- AI -->
+
+        <div class="ai-grid">
+
+
+            <div class="ai-card">
+
+                <div class="small-label">
+                    Person
+                </div>
+
+                <div
+                    class="big-value"
+                    id="personValue"
+                >
+                    0
+                </div>
+
+            </div>
+
+
+            <div class="ai-card">
+
+                <div class="small-label">
+                    Helmet
+                </div>
+
+                <div
+                    class="big-value"
+                    id="helmetValue"
+                >
+                    0
+                </div>
+
+            </div>
+
+
+            <div class="ai-card">
+
+                <div class="small-label">
+                    PPE Checking
+                </div>
+
+                <div
+                    class="big-value"
+                    id="checkingValue"
+                >
+                    0
+                </div>
+
+            </div>
+
+
+            <div class="ai-card">
+
+                <div class="small-label">
+                    確認未戴安全帽
+                </div>
+
+                <div
+                    class="big-value"
+                    id="noHelmetValue"
+                >
+                    0
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="note">
+
+            PPE 警示採時間穩定機制；
+            短暫 No Helmet 辨識不直接產生正式警報。
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<!-- =================================================
+     右側
+================================================= -->
+
+<div>
+
+
+    <!-- UAV INFO -->
+
+    <div class="panel">
+
+        <div class="panel-title">
+            🚁 UAV 即時資訊
+        </div>
+
+
+        <div
+            style="
+                margin-bottom: 14px;
+                font-size: 15px;
+            "
+        >
+
+            UAV ID：
+
+            <strong>
+                UAV-01
+            </strong>
+
+        </div>
+
+
+        <div class="xyz-grid">
+
+
+            <div class="xyz-card">
+
+                <div class="small-label">
+                    X
+                </div>
+
+                <div
+                    class="xyz-value"
+                    id="xValue"
+                >
+                    --
+                </div>
+
+            </div>
+
+
+            <div class="xyz-card">
+
+                <div class="small-label">
+                    Y
+                </div>
+
+                <div
+                    class="xyz-value"
+                    id="yValue"
+                >
+                    --
+                </div>
+
+            </div>
+
+
+            <div class="xyz-card">
+
+                <div class="small-label">
+                    Z
+                </div>
+
+                <div
+                    class="xyz-value"
+                    id="zValue"
+                >
+                    --
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="section-label">
+            BIM 巡檢區域 / Zone ID
+        </div>
+
+
+        <div
+            class="zone-list"
+            id="zoneValue"
+        >
+        </div>
+
+
+        <div class="section-label">
+            綜合風險狀態
+        </div>
+
+
+        <div
+            class="risk-box risk-normal"
+            id="riskValue"
+        >
+            NORMAL
+        </div>
+
+
+        <div
+            class="current-event"
+            id="currentEvent"
+        >
+            系統等待巡檢資料。
+        </div>
+
+    </div>
+
+
+    <!-- EVENT LOG -->
+
+    <div
+        class="panel"
+        style="margin-top:18px;"
+    >
+
+        <div class="panel-title">
+            🚨 工安事件紀錄
+        </div>
+
+
+        <div
+            class="event-log"
+            id="eventLog"
+        >
+
+            <div class="empty-log">
+                尚無工安警示事件
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+</div>
+
+
+<script>
+
+
+// =================================================
+// Python 資料
+// =================================================
+
+const inspectionData =
+    [{"time": 0, "x": 12.5, "y": -23.62, "z": 54.71, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 3, "helmet_count": 1, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 1, "dashboard_no_helmet": 0}, {"time": 1, "x": 12.42, "y": -23.59, "z": 56.86, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 5, "helmet_count": 1, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 3, "dashboard_no_helmet": 0}, {"time": 2, "x": 12.91, "y": -23.89, "z": 58.46, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 4, "helmet_count": 1, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 2, "dashboard_no_helmet": 1}, {"time": 3, "x": 13.75, "y": -22.56, "z": 58.27, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 3, "helmet_count": 1, "no_helmet_raw": 2, "confirmed_no_helmet": 1, "checking_count": 2, "dashboard_no_helmet": 1}, {"time": 4, "x": 13.83, "y": -20.97, "z": 58.88, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 3, "helmet_count": 2, "no_helmet_raw": 1, "confirmed_no_helmet": 0, "checking_count": 2, "dashboard_no_helmet": 0}, {"time": 5, "x": 13.9, "y": -21.24, "z": 61.01, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 5, "helmet_count": 3, "no_helmet_raw": 3, "confirmed_no_helmet": 2, "checking_count": 2, "dashboard_no_helmet": 0}, {"time": 6, "x": 13.95, "y": -19.43, "z": 61.55, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 6, "helmet_count": 2, "no_helmet_raw": 2, "confirmed_no_helmet": 1, "checking_count": 3, "dashboard_no_helmet": 0}, {"time": 7, "x": 13.97, "y": -17.32, "z": 61.35, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 4, "helmet_count": 1, "no_helmet_raw": 2, "confirmed_no_helmet": 1, "checking_count": 2, "dashboard_no_helmet": 1}, {"time": 8, "x": 13.95, "y": -15.21, "z": 61.35, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 5, "helmet_count": 3, "no_helmet_raw": 3, "confirmed_no_helmet": 3, "checking_count": 2, "dashboard_no_helmet": 3}, {"time": 9, "x": 13.93, "y": -13.13, "z": 61.35, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 6, "helmet_count": 5, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 3, "dashboard_no_helmet": 1}, {"time": 10, "x": 13.9, "y": -11.01, "z": 61.35, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 8, "helmet_count": 5, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 3, "dashboard_no_helmet": 1}, {"time": 11, "x": 13.88, "y": -8.91, "z": 61.35, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 7, "helmet_count": 4, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 3, "dashboard_no_helmet": 1}, {"time": 12, "x": 13.85, "y": -6.74, "z": 61.35, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 4, "helmet_count": 3, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 2, "dashboard_no_helmet": 0}, {"time": 13, "x": 13.82, "y": -4.6, "z": 61.35, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 4, "helmet_count": 3, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 2, "dashboard_no_helmet": 0}, {"time": 14, "x": 13.79, "y": -2.45, "z": 61.35, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 4, "helmet_count": 3, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 0, "dashboard_no_helmet": 0}, {"time": 15, "x": 13.78, "y": -0.42, "z": 61.35, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 2, "helmet_count": 1, "no_helmet_raw": 1, "confirmed_no_helmet": 0, "checking_count": 0, "dashboard_no_helmet": 0}, {"time": 16, "x": 15.15, "y": 0.85, "z": 61.35, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 2, "helmet_count": 1, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 2, "dashboard_no_helmet": 0}, {"time": 17, "x": 17.26, "y": 0.67, "z": 61.35, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 3, "helmet_count": 2, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 1, "dashboard_no_helmet": 0}, {"time": 18, "x": 19.38, "y": 0.54, "z": 61.3, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 3, "helmet_count": 2, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 2, "dashboard_no_helmet": 1}, {"time": 19, "x": 21.49, "y": 0.67, "z": 61.39, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 2, "helmet_count": 1, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 0, "dashboard_no_helmet": 1}, {"time": 20, "x": 23.3, "y": 1.78, "z": 61.72, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 3, "helmet_count": 1, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 1, "dashboard_no_helmet": 1}, {"time": 21, "x": 24.89, "y": 3.13, "z": 62.04, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 3, "helmet_count": 1, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 1, "dashboard_no_helmet": 1}, {"time": 22, "x": 26.22, "y": 4.76, "z": 62.07, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 2, "helmet_count": 1, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 0, "dashboard_no_helmet": 1}, {"time": 23, "x": 27.28, "y": 6.58, "z": 61.99, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 2, "helmet_count": 0, "no_helmet_raw": 2, "confirmed_no_helmet": 2, "checking_count": 1, "dashboard_no_helmet": 2}, {"time": 24, "x": 28.15, "y": 8.5, "z": 62.02, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 2, "helmet_count": 0, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 1, "dashboard_no_helmet": 1}, {"time": 25, "x": 28.85, "y": 10.5, "z": 62.13, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 2, "helmet_count": 0, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 1, "dashboard_no_helmet": 1}, {"time": 26, "x": 29.23, "y": 12.57, "z": 62.22, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 3, "helmet_count": 0, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 2, "dashboard_no_helmet": 1}, {"time": 27, "x": 29.17, "y": 14.68, "z": 62.26, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 3, "helmet_count": 1, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 2, "dashboard_no_helmet": 1}, {"time": 28, "x": 28.79, "y": 16.75, "z": 62.25, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 3, "helmet_count": 2, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 2, "dashboard_no_helmet": 0}, {"time": 29, "x": 27.97, "y": 18.69, "z": 62.24, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 4, "helmet_count": 2, "no_helmet_raw": 1, "confirmed_no_helmet": 0, "checking_count": 2, "dashboard_no_helmet": 0}, {"time": 30, "x": 26.51, "y": 20.19, "z": 62.24, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 5, "helmet_count": 3, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 2, "dashboard_no_helmet": 0}, {"time": 31, "x": 24.65, "y": 21.19, "z": 62.24, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 4, "helmet_count": 3, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 2, "dashboard_no_helmet": 0}, {"time": 32, "x": 22.66, "y": 21.9, "z": 62.24, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 2, "helmet_count": 1, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 1, "dashboard_no_helmet": 0}, {"time": 33, "x": 20.62, "y": 22.45, "z": 62.24, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 2, "helmet_count": 1, "no_helmet_raw": 2, "confirmed_no_helmet": 2, "checking_count": 2, "dashboard_no_helmet": 2}, {"time": 34, "x": 18.54, "y": 22.94, "z": 62.29, "zones": [{"id": "A02", "name": "塔吊放料區"}, {"id": "A03", "name": "開放區域"}], "person_count": 2, "helmet_count": 1, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 2, "dashboard_no_helmet": 1}, {"time": 35, "x": 16.42, "y": 22.81, "z": 62.24, "zones": [{"id": "A04", "name": "塔吊區"}], "person_count": 2, "helmet_count": 1, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 2, "dashboard_no_helmet": 0}, {"time": 36, "x": 14.31, "y": 22.79, "z": 62.24, "zones": [{"id": "A04", "name": "塔吊區"}], "person_count": 2, "helmet_count": 1, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 1, "dashboard_no_helmet": 0}, {"time": 37, "x": 12.2, "y": 22.96, "z": 62.24, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 1, "helmet_count": 1, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 0, "dashboard_no_helmet": 0}, {"time": 38, "x": 10.15, "y": 23.39, "z": 62.24, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 1, "helmet_count": 1, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 1, "dashboard_no_helmet": 0}, {"time": 39, "x": 8.32, "y": 24.43, "z": 62.24, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 1, "helmet_count": 0, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 0, "dashboard_no_helmet": 0}, {"time": 40, "x": 6.43, "y": 25.36, "z": 62.24, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 1, "helmet_count": 1, "no_helmet_raw": 1, "confirmed_no_helmet": 0, "checking_count": 1, "dashboard_no_helmet": 0}, {"time": 41, "x": 4.43, "y": 26.04, "z": 62.24, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 2, "helmet_count": 2, "no_helmet_raw": 1, "confirmed_no_helmet": 0, "checking_count": 1, "dashboard_no_helmet": 0}, {"time": 42, "x": 2.37, "y": 26.58, "z": 62.24, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 2, "helmet_count": 2, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 1, "dashboard_no_helmet": 0}, {"time": 43, "x": 0.29, "y": 26.92, "z": 62.24, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 1, "helmet_count": 1, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 1, "dashboard_no_helmet": 0}, {"time": 44, "x": -1.81, "y": 26.88, "z": 62.24, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 2, "helmet_count": 2, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 1, "dashboard_no_helmet": 0}, {"time": 45, "x": -4.07, "y": 27.23, "z": 62.55, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 2, "helmet_count": 2, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 0, "dashboard_no_helmet": 0}, {"time": 46, "x": -5.87, "y": 25.73, "z": 62.33, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 1, "helmet_count": 1, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 1, "dashboard_no_helmet": 0}, {"time": 47, "x": -7.75, "y": 24.78, "z": 62.32, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 1, "helmet_count": 1, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 0, "dashboard_no_helmet": 0}, {"time": 48, "x": -9.22, "y": 23.33, "z": 61.99, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 1, "helmet_count": 1, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 1, "dashboard_no_helmet": 0}, {"time": 49, "x": -10.06, "y": 21.5, "z": 61.36, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 2, "helmet_count": 2, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 1, "dashboard_no_helmet": 0}, {"time": 50, "x": -10.66, "y": 19.51, "z": 60.98, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 1, "helmet_count": 1, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 0, "dashboard_no_helmet": 0}, {"time": 51, "x": -11.11, "y": 17.45, "z": 60.89, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 2, "helmet_count": 1, "no_helmet_raw": 1, "confirmed_no_helmet": 0, "checking_count": 2, "dashboard_no_helmet": 0}, {"time": 52, "x": -11.36, "y": 15.36, "z": 60.9, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 1, "helmet_count": 1, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 0, "dashboard_no_helmet": 0}, {"time": 53, "x": -11.41, "y": 13.25, "z": 60.9, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 1, "helmet_count": 1, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 0, "dashboard_no_helmet": 0}, {"time": 54, "x": -11.17, "y": 11.15, "z": 60.89, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 2, "helmet_count": 2, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 1, "dashboard_no_helmet": 0}, {"time": 55, "x": -10.79, "y": 9.07, "z": 60.89, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 2, "helmet_count": 2, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 0, "dashboard_no_helmet": 0}, {"time": 56, "x": -10.37, "y": 6.98, "z": 60.9, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 2, "helmet_count": 2, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 0, "dashboard_no_helmet": 0}, {"time": 57, "x": -10.05, "y": 4.91, "z": 60.91, "zones": [{"id": "A01", "name": "樓梯／電梯開口區"}], "person_count": 3, "helmet_count": 1, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 2, "dashboard_no_helmet": 0}, {"time": 58, "x": -10.02, "y": 2.79, "z": 60.91, "zones": [{"id": "A05", "name": "一般工作區"}], "person_count": 3, "helmet_count": 1, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 1, "dashboard_no_helmet": 0}, {"time": 59, "x": -10.06, "y": 0.69, "z": 60.91, "zones": [{"id": "A05", "name": "一般工作區"}], "person_count": 4, "helmet_count": 3, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 2, "dashboard_no_helmet": 0}, {"time": 60, "x": -9.82, "y": -1.4, "z": 60.86, "zones": [{"id": "A05", "name": "一般工作區"}], "person_count": 5, "helmet_count": 2, "no_helmet_raw": 2, "confirmed_no_helmet": 1, "checking_count": 3, "dashboard_no_helmet": 1}, {"time": 61, "x": -9.46, "y": -3.48, "z": 60.78, "zones": [{"id": "A05", "name": "一般工作區"}], "person_count": 4, "helmet_count": 3, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 2, "dashboard_no_helmet": 1}, {"time": 62, "x": -9.15, "y": -5.58, "z": 60.71, "zones": [{"id": "A05", "name": "一般工作區"}], "person_count": 6, "helmet_count": 3, "no_helmet_raw": 2, "confirmed_no_helmet": 2, "checking_count": 2, "dashboard_no_helmet": 2}, {"time": 63, "x": -9.02, "y": -7.68, "z": 60.7, "zones": [{"id": "A02", "name": "塔吊放料區"}], "person_count": 6, "helmet_count": 2, "no_helmet_raw": 3, "confirmed_no_helmet": 3, "checking_count": 3, "dashboard_no_helmet": 3}, {"time": 64, "x": -9.03, "y": -9.79, "z": 60.73, "zones": [{"id": "A02", "name": "塔吊放料區"}], "person_count": 5, "helmet_count": 2, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 3, "dashboard_no_helmet": 1}, {"time": 65, "x": -9.04, "y": -11.91, "z": 60.73, "zones": [{"id": "A02", "name": "塔吊放料區"}], "person_count": 6, "helmet_count": 4, "no_helmet_raw": 2, "confirmed_no_helmet": 1, "checking_count": 2, "dashboard_no_helmet": 1}, {"time": 66, "x": -8.95, "y": -14.01, "z": 60.68, "zones": [{"id": "A02", "name": "塔吊放料區"}], "person_count": 6, "helmet_count": 3, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 2, "dashboard_no_helmet": 1}, {"time": 67, "x": -8.79, "y": -16.12, "z": 60.69, "zones": [{"id": "A03", "name": "開放區域"}], "person_count": 7, "helmet_count": 4, "no_helmet_raw": 2, "confirmed_no_helmet": 2, "checking_count": 3, "dashboard_no_helmet": 2}, {"time": 68, "x": -8.62, "y": -18.23, "z": 60.61, "zones": [{"id": "A03", "name": "開放區域"}], "person_count": 5, "helmet_count": 4, "no_helmet_raw": 2, "confirmed_no_helmet": 2, "checking_count": 1, "dashboard_no_helmet": 2}, {"time": 69, "x": -8.57, "y": -20.21, "z": 60.02, "zones": [{"id": "A03", "name": "開放區域"}], "person_count": 4, "helmet_count": 2, "no_helmet_raw": 1, "confirmed_no_helmet": 1, "checking_count": 2, "dashboard_no_helmet": 1}, {"time": 70, "x": -8.98, "y": -20.24, "z": 58.0, "zones": [{"id": "A03", "name": "開放區域"}], "person_count": 0, "helmet_count": 0, "no_helmet_raw": 0, "confirmed_no_helmet": 0, "checking_count": 0, "dashboard_no_helmet": 0}];
+
+
+// =================================================
+// HTML 元件
+// =================================================
+
+const video =
+    document.getElementById(
+        "uavVideo"
+    );
+
+const timeElement =
+    document.getElementById(
+        "currentTime"
+    );
+
+const xElement =
+    document.getElementById(
+        "xValue"
+    );
+
+const yElement =
+    document.getElementById(
+        "yValue"
+    );
+
+const zElement =
+    document.getElementById(
+        "zValue"
+    );
+
+const zoneElement =
+    document.getElementById(
+        "zoneValue"
+    );
+
+const personElement =
+    document.getElementById(
+        "personValue"
+    );
+
+const helmetElement =
+    document.getElementById(
+        "helmetValue"
+    );
+
+const checkingElement =
+    document.getElementById(
+        "checkingValue"
+    );
+
+const noHelmetElement =
+    document.getElementById(
+        "noHelmetValue"
+    );
+
+const riskElement =
+    document.getElementById(
+        "riskValue"
+    );
+
+const currentEventElement =
+    document.getElementById(
+        "currentEvent"
+    );
+
+const eventLogElement =
+    document.getElementById(
+        "eventLog"
+    );
+
+
+// =================================================
+// 事件紀錄
+// =================================================
+
+let eventHistory = [];
+
+let activeEvent = null;
+
+let lastSecond = -1;
+
+
+// =================================================
+// 秒數格式
+// =================================================
+
+function formatTime(second) {
+
+    const minutes =
+        Math.floor(second / 60);
+
+    const seconds =
+        second % 60;
+
+    return (
+        String(minutes).padStart(2, "0")
+        +
+        ":"
+        +
+        String(seconds).padStart(2, "0")
+    );
+}
+
+
+// =================================================
+// Zone HTML
+// =================================================
+
+function renderZones(zones) {
+
+    zoneElement.innerHTML = "";
+
+    zones.forEach(zone => {
+
+        const item =
+            document.createElement("div");
+
+        item.className =
+            "zone-item";
+
+        item.innerHTML =
+            `
+            <span class="zone-id">
+                ${zone.id}
+            </span>
+
+            <span class="zone-name">
+                ${zone.name}
+            </span>
+            `;
+
+        zoneElement.appendChild(
+            item
+        );
+
+    });
+
+}
+
+
+// =================================================
+// 取得 Zone 文字
+// =================================================
+
+function getZoneText(zones) {
+
+    return zones
+        .map(
+            zone =>
+                zone.id
+                +
+                "｜"
+                +
+                zone.name
+        )
+        .join("、");
+
+}
+
+
+// =================================================
+// 判斷目前狀態
+// =================================================
+
+function calculateStatus(data) {
+
+    const zoneNames =
+        data.zones.map(
+            zone => zone.name
+        );
+
+
+    const openingZone =
+        zoneNames.includes(
+            "樓梯／電梯開口區"
+        )
+        ||
+        zoneNames.includes(
+            "開放區域"
+        );
+
+
+    const craneZone =
+        zoneNames.includes(
+            "塔吊放料區"
+        )
+        ||
+        zoneNames.includes(
+            "塔吊區"
+        );
+
+
+    const dangerousZone =
+        openingZone
+        ||
+        craneZone;
+
+
+    const personDetected =
+        data.person_count > 0;
+
+
+    const noHelmet =
+        data.dashboard_no_helmet > 0;
+
+
+    let risk = "NORMAL";
+
+    let eventType = null;
+
+    let message =
+        "目前未發現需要產生正式警示的工安事件。";
+
+
+    // =============================================
+    // HIGH
+    // =============================================
+
+    if (
+        noHelmet
+        &&
+        dangerousZone
+    ) {
+
+        risk = "HIGH";
+
+        eventType =
+            "NO_HELMET_HAZARD";
+
+
+        if (
+            openingZone
+            &&
+            craneZone
+        ) {
+
+            message =
+                "AI 已確認持續性未戴安全帽異常；"
+                +
+                "巡檢畫面同時對應開口／"
+                +
+                "開放邊緣及塔吊作業危險區。";
+
+        }
+
+        else if (
+            openingZone
+        ) {
+
+            message =
+                "AI 已確認持續性未戴安全帽異常；"
+                +
+                "巡檢畫面對應開口／"
+                +
+                "墜落危險巡檢區。";
+
+        }
+
+        else {
+
+            message =
+                "AI 已確認持續性未戴安全帽異常；"
+                +
+                "巡檢畫面對應塔吊作業危險巡檢區。";
+
+        }
+
+    }
+
+
+    // =============================================
+    // WARNING - NO HELMET
+    // =============================================
+
+    else if (noHelmet) {
+
+        risk = "WARNING";
+
+        eventType =
+            "NO_HELMET";
+
+        message =
+            "AI 已確認持續性未戴安全帽異常。";
+
+    }
+
+
+    // =============================================
+    // WARNING - PERSON + BIM HAZARD REGION
+    // =============================================
+
+    else if (
+        personDetected
+        &&
+        dangerousZone
+    ) {
+
+        risk = "WARNING";
+
+
+        if (
+            openingZone
+            &&
+            craneZone
+        ) {
+
+            eventType =
+                "PERSON_MULTI_HAZARD";
+
+            message =
+                "AI 偵測到施工人員；"
+                +
+                "巡檢畫面同時對應開口／"
+                +
+                "開放邊緣及塔吊作業危險區。";
+
+        }
+
+        else if (
+            openingZone
+        ) {
+
+            eventType =
+                "PERSON_OPENING";
+
+            message =
+                "AI 偵測到施工人員；"
+                +
+                "巡檢畫面對應開口／"
+                +
+                "墜落危險巡檢區。";
+
+        }
+
+        else {
+
+            eventType =
+                "PERSON_CRANE";
+
+            message =
+                "AI 偵測到施工人員；"
+                +
+                "巡檢畫面對應塔吊作業危險巡檢區。";
+
+        }
+
+    }
+
+
+    // =============================================
+    // NORMAL
+    // =============================================
+
+    else if (
+        personDetected
+    ) {
+
+        message =
+            "AI 偵測到施工人員；"
+            +
+            "目前巡檢區域未觸發已設定的"
+            +
+            " BIM 危險區域警示，"
+            +
+            "且無已確認 PPE 異常。";
+
+    }
+
+
+    return {
+        risk: risk,
+        eventType: eventType,
+        message: message,
+        zoneText:
+            getZoneText(
+                data.zones
+            )
+    };
+
+}
+
+
+// =================================================
+// 新增 / 延長事件
+//
+// 相同類型 + 相同區域連續發生時
+// 不會每秒新增一列。
+// =================================================
+
+function processEvent(
+    second,
+    status
+) {
+
+    if (
+        status.risk === "NORMAL"
+        ||
+        status.eventType === null
+    ) {
+
+        activeEvent = null;
+
+        return;
+    }
+
+
+    const eventKey =
+        status.eventType
+        +
+        "|"
+        +
+        status.zoneText
+        +
+        "|"
+        +
+        status.risk;
+
+
+    if (
+        activeEvent
+        &&
+        activeEvent.key === eventKey
+        &&
+        second ===
+            activeEvent.end + 1
+    ) {
+
+        activeEvent.end =
+            second;
+
+        activeEvent.message =
+            status.message;
+
+        renderEventLog();
+
+        return;
+    }
+
+
+    const newEvent = {
+
+        key: eventKey,
+
+        start: second,
+
+        end: second,
+
+        risk: status.risk,
+
+        zones: status.zoneText,
+
+        message: status.message
+
+    };
+
+
+    eventHistory.unshift(
+        newEvent
+    );
+
+
+    activeEvent =
+        newEvent;
+
+
+    renderEventLog();
+
+}
+
+
+// =================================================
+// 顯示事件紀錄
+// =================================================
+
+function renderEventLog() {
+
+    eventLogElement.innerHTML = "";
+
+
+    if (
+        eventHistory.length === 0
+    ) {
+
+        eventLogElement.innerHTML =
+            `
+            <div class="empty-log">
+                尚無工安警示事件
+            </div>
+            `;
+
+        return;
+    }
+
+
+    eventHistory.forEach(
+        (event, index) => {
+
+        const card =
+            document.createElement(
+                "div"
+            );
+
+
+        const isHigh =
+            event.risk === "HIGH";
+
+
+        card.className =
+            "event-card "
+            +
+            (
+                isHigh
+                ?
+                "event-high"
+                :
+                "event-warning"
+            );
+
+
+        let timeText =
+            formatTime(
+                event.start
+            );
+
+
+        if (
+            event.end >
+            event.start
+        ) {
+
+            timeText =
+                formatTime(
+                    event.start
+                )
+                +
+                " ～ "
+                +
+                formatTime(
+                    event.end
+                );
+
+        }
+
+
+        const eventNumber =
+            "E"
+            +
+            String(
+                eventHistory.length
+                -
+                index
+            ).padStart(
+                3,
+                "0"
+            );
+
+
+        card.innerHTML =
+            `
+            <div class="event-top">
+
+                <div class="event-time">
+                    ${eventNumber}
+                    ・
+                    ${timeText}
+                </div>
+
+                <span class="
+                    badge
+                    ${
+                        isHigh
+                        ?
+                        "badge-high"
+                        :
+                        "badge-warning"
+                    }
+                ">
+                    ${event.risk}
+                </span>
+
+            </div>
+
+
+            <div class="event-zone">
+                📍 ${event.zones}
+            </div>
+
+
+            <div class="event-message">
+                ${event.message}
+            </div>
+            `;
+
+
+        eventLogElement.appendChild(
+            card
+        );
+
+    });
+
+}
+
+
+// =================================================
+// 如果使用者把影片往回拖
+//
+// 事件紀錄重新依照目前時間建立，
+// 避免未來時間的事件還留在畫面上。
+// =================================================
+
+function rebuildHistory(
+    targetSecond
+) {
+
+    eventHistory = [];
+
+    activeEvent = null;
+
+
+    for (
+        let sec = 0;
+        sec <= targetSecond;
+        sec++
+    ) {
+
+        const data =
+            inspectionData.find(
+                item =>
+                    item.time === sec
+            );
+
+
+        if (!data) {
+            continue;
+        }
+
+
+        const status =
+            calculateStatus(data);
+
+
+        processEvent(
+            sec,
+            status
+        );
+
+    }
+
+
+    renderEventLog();
+
+}
+
+
+// =================================================
+// 更新 Dashboard
+// =================================================
+
+function updateDashboard() {
+
+    let second =
+        Math.floor(
+            video.currentTime
+        );
+
+
+    if (second > 70) {
+        second = 70;
+    }
+
+
+    if (second < 0) {
+        second = 0;
+    }
+
+
+    const data =
+        inspectionData.find(
+            item =>
+                item.time === second
+        );
+
+
+    if (!data) {
+        return;
+    }
+
+
+    // =============================================
+    // Time
+    // =============================================
+
+    timeElement.textContent =
+        second + " 秒";
+
+
+    // =============================================
+    // XYZ
+    // =============================================
+
+    xElement.textContent =
+        data.x.toFixed(2);
+
+    yElement.textContent =
+        data.y.toFixed(2);
+
+    zElement.textContent =
+        data.z.toFixed(2);
+
+
+    // =============================================
+    // BIM Zone
+    // =============================================
+
+    renderZones(
+        data.zones
+    );
+
+
+    // =============================================
+    // AI
+    // =============================================
+
+    personElement.textContent =
+        data.person_count;
+
+    helmetElement.textContent =
+        data.helmet_count;
+
+    checkingElement.textContent =
+        data.checking_count;
+
+    noHelmetElement.textContent =
+        data.dashboard_no_helmet;
+
+
+    // =============================================
+    // Risk
+    // =============================================
+
+    const status =
+        calculateStatus(data);
+
+
+    riskElement.className =
+        "risk-box";
+
+
+    if (
+        status.risk === "NORMAL"
+    ) {
+
+        riskElement.classList.add(
+            "risk-normal"
+        );
+
+    }
+
+    else if (
+        status.risk === "WARNING"
+    ) {
+
+        riskElement.classList.add(
+            "risk-warning"
+        );
+
+    }
+
+    else {
+
+        riskElement.classList.add(
+            "risk-high"
+        );
+
+    }
+
+
+    riskElement.textContent =
+        status.risk;
+
+
+    currentEventElement.textContent =
+        status.message;
+
+
+    // =============================================
+    // Event History
+    //
+    // 只有進入新的「整秒」才處理一次
+    // =============================================
+
+    if (
+        second !== lastSecond
+    ) {
+
+        // 往回拖影片
+        if (
+            lastSecond !== -1
+            &&
+            second < lastSecond
+        ) {
+
+            rebuildHistory(
+                second
+            );
+
+        }
+
+        // 正常往前播放
+        else {
+
+            processEvent(
+                second,
+                status
+            );
+
+        }
+
+
+        lastSecond =
+            second;
+
+    }
+
+}
+
+
+// =================================================
+// Video Events
+// =================================================
+
+video.addEventListener(
+    "timeupdate",
+    updateDashboard
+);
+
+
+video.addEventListener(
+    "seeked",
+    function() {
+
+        const second =
+            Math.floor(
+                video.currentTime
+            );
+
+        rebuildHistory(
+            Math.min(
+                70,
+                Math.max(
+                    0,
+                    second
+                )
+            )
+        );
+
+        lastSecond =
+            second;
+
+        updateDashboard();
+
+    }
+);
+
+
+video.addEventListener(
+    "loadedmetadata",
+    function() {
+
+        rebuildHistory(0);
+
+        updateDashboard();
+
+    }
+);
+
+
+// 每 250ms 更新
+
+setInterval(
+    updateDashboard,
+    250
+);
+
+
+</script>
+
+
+
+    </div>
+
+    <div class="st-footer-captions">
+        <div class="st-caption">BIM 巡檢區域編碼：A01 樓梯／電梯開口區、A02 塔吊放料區、A03 開放區域、A04 塔吊區、A05 一般工作區。</div>
+        <div class="st-caption">UAV XYZ 為 Twinmotion 虛擬巡檢攝影機模擬座標；Zone ID 表示目前影像所對應之 BIM 巡檢區域，並非由 YOLO 推算施工人員的三維座標。</div>
+        <div class="st-caption">工安事件紀錄僅保留 WARNING / HIGH 事件；連續相同事件會合併為一筆時間區間，短暫 No Helmet 辨識不直接作為正式 PPE 警報。</div>
+    </div>
+</div>
+</body>
+</html>
